@@ -39,8 +39,8 @@ SECRET_KEY = 'django-insecure-pt*973+w2)4(l&j@z09dqlf#)z4-4%q(@r!uk$)+tqm7qvp&&9
 DEBUG = False
 
 # ALLOWED_HOSTS = ["*"]
-CSRF_TRUSTED_ORIGINS = ["https://netexpressc.com"]
-ALLOWED_HOSTS = ["netexpressc.com"]
+CSRF_TRUSTED_ORIGINS = ["https://netexpressc.com","http://66.42.83.140"]
+ALLOWED_HOSTS = ["netexpressc.com","66.42.83.140"]
 
 
 # # Application definition
@@ -120,16 +120,30 @@ WSGI_APPLICATION = 'net_courier.wsgi.application'
 #     }
 # }
 
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.postgresql',
+#         'NAME': env('DB_NAME'),  
+#         'USER': env('DB_USER'),
+#         'PASSWORD': env('DB_PASSWORD'),
+#         'HOST': env('DB_HOST'),
+#         'PORT': env('DB_PORT'),
+#     }
+# }
+
+
+
+import dj_database_url
+
+
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': env('DB_NAME'),  
-        'USER': env('DB_USER'),
-        'PASSWORD': env('DB_PASSWORD'),
-        'HOST': env('DB_HOST'),
-        'PORT': env('DB_PORT'),
-    }
+    "default": dj_database_url.config(
+        default=os.getenv("DATABASE_URL"),
+        conn_max_age=600,
+        ssl_require=True,
+    )
 }
+
 
 
 
